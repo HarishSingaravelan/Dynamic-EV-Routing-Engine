@@ -6,6 +6,19 @@ The system simulates real-world physics, including regenerative braking, aerodyn
 
 ---
 
+## 📊 Algorithm Comparison
+
+The following visualization demonstrates the trade-off between **Time** (Standard GPS) and **Energy** (Eco-Routing).
+
+| **Baseline: Fastest Route** | **Efficient: Eco-Friendly Route** |
+|:---:|:---:|
+| <img src="maps/route_visualization.png" width="400"> | <img src="maps/route_comparison.png" width="400"> |
+| **Algorithm:** Dijkstra | **Algorithm:** A* (A-Star) |
+| **Metric:** Minimal Travel Time | **Metric:** Minimal Energy (kWh) |
+| *Ignores elevation & drag* | *Accounts for drag, gravity & regen* |
+
+> **Note:** The **Green Path** (Eco) may divert to flatter terrain or lower-speed roads to maximize regenerative braking and minimize aerodynamic drag, even if it adds slight travel time.
+
 ## How the Engines Work
 
 ### 1. `routing_engine.py` — The Baseline
@@ -59,8 +72,8 @@ This script introduces multi-objective optimization and physics simulation to so
 **1. Clone the repository**
 
 ```bash
-git clone https://github.com/yourusername/ev-routing-engine.git
-cd ev-routing-engine
+git clone https://github.com/HarishSingaravelan/Dynamic-EV-Routing-Engine
+cd Dynamic-EV-Routing-Engine
 ```
 
 **2. Install Dependencies**
